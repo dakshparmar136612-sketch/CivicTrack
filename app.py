@@ -9,10 +9,13 @@ from datetime import datetime
 app = Flask(__name__)
 
 # APPLICATION SETTINGS
-app.secret_key = "***REMOVED***"
+app.secret_key = os.environ.get("SECRET_KEY")
 
 # ADMIN PASSWORD
-ADMIN_PASSWORD = "***REMOVED***"
+ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD")
+
+if not app.secret_key or not ADMIN_PASSWORD:
+    raise RuntimeError("SECRET_KEY and ADMIN_PASSWORD must be set.")
 
 
 # DATABASE CONNECTION
@@ -719,9 +722,8 @@ def admin_logout():
     return redirect(url_for("home"))
 
 
-# RUN APPLICATION
 if __name__ == "__main__":
 
     create_table()
 
-    app.run(debug=True)
+    app.run(debug=False)
