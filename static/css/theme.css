@@ -1,0 +1,158 @@
+
+/* =====================================
+   CIVICTRACK UNIVERSAL DARK MODE
+===================================== */
+
+body {
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Main page */
+body.dark-mode {
+    background-color: #121826 !important;
+    color: #f1f5f9 !important;
+}
+
+/* Common containers and cards */
+body.dark-mode .container,
+body.dark-mode .card,
+body.dark-mode .form-container,
+body.dark-mode .content,
+body.dark-mode .box,
+body.dark-mode .stat-card,
+body.dark-mode .table-container,
+body.dark-mode main,
+body.dark-mode article {
+    background-color: #1e293b !important;
+    color: #f1f5f9 !important;
+}
+
+/* Headers and navigation */
+body.dark-mode header,
+body.dark-mode nav {
+    background-color: #0f172a !important;
+    color: #ffffff !important;
+}
+
+/* Text */
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode h4,
+body.dark-mode p,
+body.dark-mode label,
+body.dark-mode td {
+    color: #f1f5f9;
+}
+
+/* Form fields */
+body.dark-mode input,
+body.dark-mode textarea,
+body.dark-mode select {
+    background-color: #334155 !important;
+    color: #ffffff !important;
+    border-color: #64748b !important;
+}
+
+/* Placeholder */
+body.dark-mode input::placeholder,
+body.dark-mode textarea::placeholder {
+    color: #cbd5e1 !important;
+}
+
+/* Tables */
+body.dark-mode table {
+    background-color: #1e293b !important;
+    color: #f1f5f9 !important;
+}
+
+body.dark-mode th {
+    background-color: #334155 !important;
+    color: #bfdbfe !important;
+}
+
+body.dark-mode td {
+    border-color: #475569 !important;
+}
+
+/* Category boxes and information panels */
+body.dark-mode .category-box,
+body.dark-mode .info-box {
+    background-color: #263b55 !important;
+    color: #f1f5f9 !important;
+}
+
+body.dark-mode .category-box span {
+    color: #93c5fd !important;
+}
+
+/* Links */
+body.dark-mode a {
+    color: #93c5fd;
+}
+
+/* Buttons */
+body.dark-mode button {
+    color: white;
+}
+
+/* Footer */
+body.dark-mode footer {
+    background-color: #0f172a !important;
+    color: white !important;
+}
+
+/* Error messages */
+body.dark-mode .error {
+    background-color: #512b35 !important;
+    color: #fecaca !important;
+}
+
+/* Universal theme button */
+#civictrack-theme-button {
+    position: fixed;
+    top: 18px;
+    right: 20px;
+    z-index: 99999;
+    width: auto;
+    margin: 0;
+    padding: 10px 15px;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+#civictrack-theme-button:hover {
+    background-color: #1d4ed8;
+}
+
+/* Dark theme button */
+body.dark-mode #civictrack-theme-button {
+    background-color: #334155;
+    color: white;
+}
+
+/* Smooth transitions */
+body.dark-mode .container,
+body.dark-mode .card,
+body.dark-mode input,
+body.dark-mode textarea,
+body.dark-mode select,
+body.dark-mode table {
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Mobile positioning */
+@media (max-width: 600px) {
+    #civictrack-theme-button {
+        top: 12px;
+        right: 10px;
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+}
