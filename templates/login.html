@@ -1,0 +1,313 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Citizen Login - CivicTrack</title>
+
+    <!-- Existing CSS -->
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- Universal Dark Mode CSS -->
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/theme.css') }}">
+
+    <!-- Universal Dark Mode JavaScript -->
+
+    <script src="{{ url_for('static', filename='js/theme.js') }}" defer></script>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #f3f6fb;
+            color: #142b43;
+            display: flex;
+            flex-direction: column;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        header {
+            background: #102a43;
+            color: white;
+            padding: 20px 7%;
+        }
+
+        header h2 {
+            margin: 0;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 430px;
+            margin: auto;
+            padding: 35px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            text-align: center;
+            margin-top: 0;
+            color: #102a43;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ccd5df;
+            border-radius: 6px;
+            font-size: 15px;
+            margin-bottom: 18px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #1266a5;
+        }
+
+        .login-button {
+            width: 100%;
+            padding: 14px;
+            background: #1266a5;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .login-button:hover {
+            background: #0d4e80;
+        }
+
+        .error {
+            background: #ffe5e5;
+            color: #b42332;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .links {
+            text-align: center;
+            margin-top: 22px;
+            line-height: 2;
+        }
+
+        .links a {
+            color: #1266a5;
+            text-decoration: none;
+        }
+
+        .links a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #64748b;
+        }
+
+        /* DARK MODE */
+
+        body.dark-mode {
+            background: #121826;
+            color: #f1f5f9;
+        }
+
+        body.dark-mode header {
+            background: #0f172a;
+        }
+
+        body.dark-mode .container {
+            background: #1e293b;
+            color: #f1f5f9;
+        }
+
+        body.dark-mode h2 {
+            color: #f1f5f9;
+        }
+
+        body.dark-mode .subtitle {
+            color: #cbd5e1;
+        }
+
+        body.dark-mode input {
+            background: #334155;
+            color: white;
+            border-color: #64748b;
+        }
+
+        body.dark-mode input::placeholder {
+            color: #cbd5e1;
+        }
+
+        body.dark-mode .links a {
+            color: #93c5fd;
+        }
+
+        body.dark-mode footer {
+            color: #cbd5e1;
+        }
+
+        body.dark-mode .error {
+            background: #512b35;
+            color: #fecaca;
+        }
+
+        @media (max-width: 500px) {
+
+            .container {
+                padding: 25px 20px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <h2>
+            <a href="/">CivicTrack</a>
+        </h2>
+
+    </header>
+
+
+    <!-- CITIZEN LOGIN FORM -->
+
+    <div class="container">
+
+        <h2>Citizen Login</h2>
+
+        <p class="subtitle">
+            Login to your CivicTrack account.
+        </p>
+
+
+        <!-- ERROR MESSAGE -->
+
+        {% if error %}
+
+            <div class="error">
+                {{ error }}
+            </div>
+
+        {% endif %}
+
+
+        <!-- LOGIN FORM -->
+
+        <form method="POST">
+
+            <label for="email">
+                Email Address
+            </label>
+
+            <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Enter your registered email"
+                required
+            >
+
+
+            <label for="password">
+                Password
+            </label>
+
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Enter your password"
+                required
+            >
+
+
+            <button type="submit" class="login-button">
+                Login
+            </button>
+
+        </form>
+
+
+        <!-- ADDITIONAL LINKS -->
+
+        <div class="links">
+
+            <p>
+                Don't have an account?
+                <a href="{{ url_for('register') }}">
+                    Register Here
+                </a>
+            </p>
+
+            <p>
+                <a href="/">
+                    ← Back to Homepage
+                </a>
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>© 2026 CivicTrack | Citizen Portal</p>
+
+    </footer>
+
+
+</body>
+
+</html>

@@ -1,0 +1,386 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Submit Complaint - CivicTrack</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #f3f6fb;
+            color: #142b43;
+        }
+
+        header {
+            background: #102a43;
+            color: white;
+            padding: 20px 7%;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 650px;
+            margin: 35px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            margin-top: 0;
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccd5df;
+            border-radius: 5px;
+            font-size: 15px;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 110px;
+        }
+
+        .category-box {
+            margin-top: 18px;
+            padding: 14px;
+            background: #eaf3ff;
+            border-left: 4px solid #2474b5;
+            border-radius: 5px;
+        }
+
+        .category-box span {
+            font-weight: bold;
+            color: #075b9c;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 14px;
+            background: #1266a5;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0d4e80;
+        }
+
+        .error {
+            background: #ffe5e5;
+            color: #b42332;
+            padding: 12px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #1266a5;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <h2>
+            <a href="/">CivicTrack</a>
+        </h2>
+
+    </header>
+
+
+    <!-- COMPLAINT FORM -->
+
+    <div class="container">
+
+        <h2>Submit a Complaint</h2>
+
+        {% if error %}
+
+            <div class="error">
+                {{ error }}
+            </div>
+
+        {% endif %}
+
+
+        <form method="POST">
+
+            <!-- CITIZEN NAME -->
+
+            <label for="name">
+                Your Name
+            </label>
+
+            <input
+                type="text"
+                id="name"
+                name="name"
+                placeholder="Enter your name"
+                required
+            >
+
+
+            <!-- COMPLAINT TITLE -->
+
+            <label for="title">
+                Complaint Title
+            </label>
+
+            <input
+                type="text"
+                id="title"
+                name="title"
+                placeholder="Example: Water pipe leakage"
+                required
+            >
+
+
+            <!-- AUTOMATIC CATEGORY DETECTION -->
+
+            <div class="category-box">
+
+                Automatically Detected Category:
+
+                <span id="category">
+                    Other
+                </span>
+
+            </div>
+
+
+            <!-- COMPLAINT DESCRIPTION -->
+
+            <label for="description">
+                Complaint Description
+            </label>
+
+            <textarea
+                id="description"
+                name="description"
+                placeholder="Describe your complaint..."
+                required
+            ></textarea>
+
+
+            <!-- LOCATION -->
+
+            <label for="location">
+                Complaint Location
+            </label>
+
+            <input
+                type="text"
+                id="location"
+                name="location"
+                placeholder="Enter the location"
+                required
+            >
+
+
+            <!-- DEADLINE SELECTION -->
+
+            <label for="deadline">
+                Preferred Resolution Deadline
+            </label>
+
+            <input
+                type="datetime-local"
+                id="deadline"
+                name="deadline"
+                required
+            >
+
+
+            <!-- SUBMIT BUTTON -->
+
+            <button type="submit">
+                Submit Complaint
+            </button>
+
+        </form>
+
+
+        <a href="/" class="back-link">
+            Back to Home
+        </a>
+
+    </div>
+
+
+    <!-- AUTOMATIC CATEGORY DETECTION SCRIPT -->
+
+    <script>
+
+        function detectCategory() {
+
+            let title = document.getElementById("title").value.toLowerCase();
+
+            let description = document.getElementById("description").value.toLowerCase();
+
+            let text = title + " " + description;
+
+            let categories = {
+
+                "Water": [
+                    "water",
+                    "leakage",
+                    "pipe",
+                    "pipeline",
+                    "tap",
+                    "water supply",
+                    "water shortage"
+                ],
+
+                "Roads": [
+                    "road",
+                    "pothole",
+                    "street damage",
+                    "broken road",
+                    "footpath",
+                    "pavement"
+                ],
+
+                "Electricity": [
+                    "electricity",
+                    "power cut",
+                    "power failure",
+                    "electric wire",
+                    "electric pole",
+                    "voltage"
+                ],
+
+                "Garbage": [
+                    "garbage",
+                    "waste",
+                    "dustbin",
+                    "rubbish",
+                    "trash",
+                    "litter"
+                ],
+
+                "Drainage": [
+                    "drain",
+                    "drainage",
+                    "sewage",
+                    "blocked sewer",
+                    "sewer",
+                    "overflow"
+                ],
+
+                "Streetlights": [
+                    "streetlight",
+                    "street light",
+                    "lamp post",
+                    "street lamp",
+                    "light not working"
+                ]
+
+            };
+
+
+            let detected = "Other";
+
+
+            for (let category in categories) {
+
+                for (let keyword of categories[category]) {
+
+                    if (text.includes(keyword)) {
+
+                        detected = category;
+
+                        break;
+
+                    }
+
+                }
+
+                if (detected !== "Other") {
+
+                    break;
+
+                }
+
+            }
+
+
+            document.getElementById("category").innerText = detected;
+
+        }
+
+
+        // Detect category when title changes
+
+        document.getElementById("title").addEventListener(
+            "input",
+            detectCategory
+        );
+
+
+        // Detect category when description changes
+
+        document.getElementById("description").addEventListener(
+            "input",
+            detectCategory
+        );
+
+
+        // Prevent selecting a past deadline
+
+        let deadlineInput = document.getElementById("deadline");
+
+        let now = new Date();
+
+        now.setMinutes(
+            now.getMinutes() - now.getTimezoneOffset()
+        );
+
+        deadlineInput.min = now.toISOString().slice(0, 16);
+
+    </script>
+
+</body>
+
+</html>

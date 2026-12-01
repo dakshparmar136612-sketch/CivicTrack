@@ -1,0 +1,32 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaint Submitted - CivicTrack</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <section class="complaint-container">
+
+        <h1>Complaint Submitted Successfully!</h1>
+
+        <p>Your complaint has been recorded in CivicTrack.</p>
+
+        <h3>Your Complaint ID:</h3>
+
+        <h2>{{ complaint_id }}</h2>
+
+        <p>Please save this ID to track your complaint later.</p>
+
+        <a href="/" class="back-link">Return to Home</a>
+
+    </section>
+
+</body>
+</html>

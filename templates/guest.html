@@ -1,0 +1,288 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Guest Access - CivicTrack</title>
+
+    <!-- Existing CSS -->
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- Universal Dark Mode CSS -->
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/theme.css') }}">
+
+    <!-- Universal Dark Mode JavaScript -->
+
+    <script src="{{ url_for('static', filename='js/theme.js') }}" defer></script>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #f3f6fb;
+            color: #142b43;
+            display: flex;
+            flex-direction: column;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        nav {
+            background: #102a43;
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        nav h2 {
+            margin: 0;
+            color: white;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 18px;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        .complaint-container {
+            width: 90%;
+            max-width: 650px;
+            margin: auto;
+            padding: 40px 30px;
+            background: white;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .complaint-container h1 {
+            color: #102a43;
+            margin-top: 0;
+        }
+
+        .complaint-container p {
+            line-height: 1.7;
+            color: #475569;
+        }
+
+        .guest-options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 28px;
+        }
+
+        .guest-options a {
+            text-decoration: none;
+        }
+
+        .guest-options button {
+            width: 100%;
+            padding: 14px;
+            background: #1266a5;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .guest-options button:hover {
+            background: #0d4e80;
+        }
+
+        .guest-options button.secondary {
+            background: #475569;
+        }
+
+        .guest-options button.secondary:hover {
+            background: #334155;
+        }
+
+        .guest-note {
+            margin-top: 25px;
+            font-size: 14px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #1266a5;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #64748b;
+            margin-top: auto;
+        }
+
+        /* DARK MODE */
+
+        body.dark-mode {
+            background: #121826;
+            color: #f1f5f9;
+        }
+
+        body.dark-mode nav {
+            background: #0f172a;
+        }
+
+        body.dark-mode .complaint-container {
+            background: #1e293b;
+            color: #f1f5f9;
+        }
+
+        body.dark-mode .complaint-container h1 {
+            color: #f1f5f9;
+        }
+
+        body.dark-mode .complaint-container p {
+            color: #cbd5e1;
+        }
+
+        body.dark-mode .back-link {
+            color: #93c5fd;
+        }
+
+        body.dark-mode footer {
+            color: #cbd5e1;
+        }
+
+        @media (max-width: 600px) {
+
+            nav {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav a {
+                margin: 0 8px;
+            }
+
+            .complaint-container {
+                padding: 30px 20px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <nav>
+
+        <h2>CivicTrack</h2>
+
+        <div>
+
+            <a href="/">Home</a>
+
+            <a href="/login">Citizen Login</a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- GUEST SECTION -->
+
+    <section class="complaint-container">
+
+        <h1>Welcome, Guest!</h1>
+
+        <p>
+            Access CivicTrack without creating an account.
+            You can report civic problems and track your complaints.
+        </p>
+
+
+        <!-- GUEST OPTIONS -->
+
+        <div class="guest-options">
+
+            <a href="/submit-complaint">
+
+                <button type="button">
+                    Report a Complaint
+                </button>
+
+            </a>
+
+
+            <a href="/track-complaint">
+
+                <button type="button" class="secondary">
+                    Track Your Complaint
+                </button>
+
+            </a>
+
+        </div>
+
+
+        <!-- GUEST INFORMATION -->
+
+        <p class="guest-note">
+            Guest users can submit complaints without registration.
+            Keep your complaint ID safe to track your report later.
+        </p>
+
+
+        <!-- REGISTRATION LINK -->
+
+        <a href="/register" class="back-link">
+            Create a Citizen Account Instead
+        </a>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            © 2026 CivicTrack | Smart Civic Complaint Management
+        </p>
+
+    </footer>
+
+
+</body>
+
+</html>

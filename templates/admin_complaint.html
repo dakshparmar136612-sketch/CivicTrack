@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Complaint Details - CivicTrack</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/theme.css') }}">
+
+    <script src="{{ url_for('static', filename='js/theme.js') }}" defer></script>
+
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <h2>CivicTrack Admin</h2>
+
+        <div>
+            <a href="/admin">Dashboard</a>
+            <a href="/admin/logout">Logout</a>
+        </div>
+    </nav>
+
+
+    <!-- Complaint Details -->
+    <div class="complaint-container">
+
+        <h1>Complaint Details</h1>
+
+        <p>
+            <strong>Complaint ID:</strong>
+            {{ complaint.complaint_id }}
+        </p>
+
+        <p>
+            <strong>Citizen Name:</strong>
+            {{ complaint.name }}
+        </p>
+
+        <p>
+            <strong>Complaint Title:</strong>
+            {{ complaint.title }}
+        </p>
+
+        <p>
+            <strong>Category:</strong>
+            {{ complaint.category }}
+        </p>
+
+        <p>
+            <strong>Description:</strong>
+            {{ complaint.description }}
+        </p>
+
+        <p>
+            <strong>Location:</strong>
+            {{ complaint.location }}
+        </p>
+
+        <p>
+            <strong>Date Submitted:</strong>
+            {{ complaint.created_at }}
+        </p>
+
+        <hr>
+
+        <!-- Current Complaint Information -->
+        <h2>Current Complaint Information</h2>
+
+        <p>
+            <strong>Current Status:</strong>
+            {{ complaint.status }}
+        </p>
+
+        <p>
+            <strong>Priority:</strong>
+            {{ complaint.priority or "Medium" }}
+        </p>
+
+        <p>
+            <strong>Deadline:</strong>
+            {{ complaint.deadline or "Not Set" }}
+        </p>
+
+        <hr>
+
+        <!-- Update Complaint Information -->
+        <h2>Update Complaint Status</h2>
+
+        {% if error %}
+            <p style="color: red;">
+                {{ error }}
+            </p>
+        {% endif %}
+
+        <form method="POST">
+
+            <!-- Status -->
+            <label>Complaint Status</label>
+
+            <select name="status" required>
+
+                <option value="Submitted"
+                {% if complaint.status == "Submitted" %}selected{% endif %}>
+                    Submitted
+                </option>
+
+                <option value="In Progress"
+                {% if complaint.status == "In Progress" %}selected{% endif %}>
+                    In Progress
+                </option>
+
+                <option value="Resolved"
+                {% if complaint.status == "Resolved" %}selected{% endif %}>
+                    Resolved
+                </option>
+
+            </select>
+
+
+            <!-- Priority -->
+            <label>Complaint Priority</label>
+
+            <select name="priority" required>
+
+                <option value="Low"
+                {% if complaint.priority == "Low" %}selected{% endif %}>
+                    Low
+                </option>
+
+                <option value="Medium"
+                {% if complaint.priority == "Medium" %}selected{% endif %}>
+                    Medium
+                </option>
+
+                <option value="High"
+                {% if complaint.priority == "High" %}selected{% endif %}>
+                    High
+                </option>
+
+            </select>
+
+
+            <!-- Deadline -->
+            <label>Set Complaint Deadline</label>
+
+            <input
+                type="datetime-local"
+                name="deadline"
+                value="{{ complaint.deadline or '' }}"
+            >
+
+
+            <!-- Submit Button -->
+            <button type="submit">
+                Save Changes
+            </button>
+
+        </form>
+
+        <br>
+
+        <a href="/admin">
+            Back to Dashboard
+        </a>
+
+    </div>
+
+</body>
+</html>

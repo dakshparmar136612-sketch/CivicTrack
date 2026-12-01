@@ -1,0 +1,687 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CivicTrack - Public Complaint Management</title>
+
+    <style>
+        /* GENERAL STYLING */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f7fb;
+            color: #222;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        header {
+            background-color: #1e3a8a;
+            color: white;
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h2 {
+            font-size: 25px;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        #theme-toggle {
+            background-color: white;
+            color: #1e3a8a;
+            border: none;
+            padding: 10px 14px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 85px 20px;
+            background: linear-gradient(135deg, #1e40af, #2563eb);
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 18px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 28px;
+        }
+
+        .main-button {
+            display: inline-block;
+            background-color: white;
+            color: #1e3a8a;
+            padding: 13px 25px;
+            text-decoration: none;
+            border-radius: 7px;
+            font-weight: bold;
+            margin: 5px;
+        }
+
+        .main-button:hover {
+            background-color: #dbeafe;
+        }
+
+        .container {
+            width: 88%;
+            max-width: 1200px;
+            margin: 40px auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #1e3a8a;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 22px;
+        }
+
+        .card {
+            background-color: white;
+            padding: 28px 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+            text-align: center;
+            transition: transform 0.2s, background-color 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            color: #1e40af;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .card a {
+            display: inline-block;
+            background-color: #2563eb;
+            color: white;
+            text-decoration: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+        }
+
+        .card a:hover {
+            background-color: #1d4ed8;
+        }
+
+        footer {
+            background-color: #1e293b;
+            color: white;
+            text-align: center;
+            padding: 22px;
+            margin-top: 50px;
+        }
+
+        /* ADMIN DASHBOARD */
+
+        .dashboard-heading {
+            margin-bottom: 25px;
+        }
+
+        .dashboard-heading h1 {
+            color: #1e3a8a;
+            margin-bottom: 8px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 18px;
+            margin-bottom: 35px;
+        }
+
+        .stat-card {
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+        }
+
+        .stat-card h3 {
+            font-size: 15px;
+            color: #64748b;
+            margin-bottom: 12px;
+        }
+
+        .stat-card p {
+            font-size: 30px;
+            font-weight: bold;
+            color: #1e40af;
+        }
+
+        .table-container {
+            background-color: white;
+            padding: 22px;
+            border-radius: 10px;
+            margin-top: 25px;
+            overflow-x: auto;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+        }
+
+        .table-container h2 {
+            margin-bottom: 18px;
+            color: #1e3a8a;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th, td {
+            padding: 13px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            background-color: #eff6ff;
+            color: #1e3a8a;
+        }
+
+        .view-button {
+            display: inline-block;
+            background-color: #2563eb;
+            color: white;
+            padding: 8px 13px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .view-button:hover {
+            background-color: #1d4ed8;
+        }
+
+        .overdue-title {
+            color: #dc2626 !important;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 20px;
+            color: #64748b;
+        }
+
+        /* DARK MODE */
+
+        body.dark-mode {
+            background-color: #121826;
+            color: #f1f5f9;
+        }
+
+        body.dark-mode header {
+            background-color: #0f172a;
+        }
+
+        body.dark-mode .container {
+            color: #f1f5f9;
+        }
+
+        body.dark-mode .section-title,
+        body.dark-mode .dashboard-heading h1 {
+            color: #93c5fd;
+        }
+
+        body.dark-mode .card,
+        body.dark-mode .stat-card,
+        body.dark-mode .table-container {
+            background-color: #1e293b;
+            color: #f1f5f9;
+        }
+
+        body.dark-mode .card h3,
+        body.dark-mode .table-container h2 {
+            color: #93c5fd;
+        }
+
+        body.dark-mode .stat-card h3 {
+            color: #cbd5e1;
+        }
+
+        body.dark-mode .stat-card p {
+            color: #60a5fa;
+        }
+
+        body.dark-mode th {
+            background-color: #334155;
+            color: #bfdbfe;
+        }
+
+        body.dark-mode td {
+            border-bottom: 1px solid #475569;
+        }
+
+        body.dark-mode .empty-message {
+            color: #cbd5e1;
+        }
+
+        body.dark-mode #theme-toggle {
+            background-color: #334155;
+            color: white;
+        }
+
+        /* MOBILE RESPONSIVE */
+
+        @media (max-width: 700px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav {
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .container {
+                width: 94%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <h2>CivicTrack</h2>
+
+        <nav>
+
+            {% if admin_mode %}
+
+                <a href="#overview">Overview</a>
+                <a href="#overdue">Overdue Alerts</a>
+                <a href="#complaints">All Complaints</a>
+                <a href="{{ url_for('admin_logout') }}">Logout</a>
+
+            {% else %}
+
+                <a href="{{ url_for('home') }}">Home</a>
+                <a href="{{ url_for('submit_complaint') }}">Submit Complaint</a>
+                <a href="{{ url_for('track_complaint') }}">Track Complaint</a>
+                <a href="{{ url_for('login') }}">Login</a>
+                <a href="{{ url_for('register') }}">Register</a>
+                <a href="{{ url_for('admin_login') }}">Admin Login</a>
+
+            {% endif %}
+
+            <button id="theme-toggle" type="button">
+                🌙 Dark Mode
+            </button>
+
+        </nav>
+
+    </header>
+
+
+    {% if admin_mode %}
+
+    <!-- ADMIN DASHBOARD -->
+
+    <main class="container" id="overview">
+
+        <div class="dashboard-heading">
+
+            <h1>Admin Dashboard</h1>
+
+            <p>Welcome to the CivicTrack Complaint Management System.</p>
+
+        </div>
+
+
+        <!-- STATISTICS -->
+
+        <div class="stats">
+
+            <div class="stat-card">
+                <h3>Total Complaints</h3>
+                <p>{{ total }}</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Submitted</h3>
+                <p>{{ submitted }}</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>In Progress</h3>
+                <p>{{ in_progress }}</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Resolved</h3>
+                <p>{{ resolved }}</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Overdue Complaints</h3>
+                <p>{{ overdue }}</p>
+            </div>
+
+        </div>
+
+
+        <!-- OVERDUE COMPLAINTS -->
+
+        <div class="table-container" id="overdue">
+
+            <h2 class="overdue-title">⚠ Overdue Complaint Alerts</h2>
+
+            {% if overdue_complaints %}
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Complaint ID</th>
+                        <th>Title</th>
+                        <th>Priority</th>
+                        <th>Deadline</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for complaint in overdue_complaints %}
+
+                    <tr>
+                        <td>{{ complaint.complaint_id }}</td>
+                        <td>{{ complaint.title }}</td>
+                        <td>{{ complaint.priority }}</td>
+                        <td>{{ complaint.deadline }}</td>
+                        <td>{{ complaint.status }}</td>
+
+                        <td>
+                            <a class="view-button"
+                               href="{{ url_for('admin_complaint', complaint_id=complaint.id) }}">
+                                View
+                            </a>
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+            {% else %}
+
+            <p class="empty-message">No overdue complaints. Great work!</p>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- ALL COMPLAINTS -->
+
+        <div class="table-container" id="complaints">
+
+            <h2>All Complaints</h2>
+
+            {% if complaints %}
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Complaint ID</th>
+                        <th>Name</th>
+                        <th>Title</th>
+                        <th>Category</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for complaint in complaints %}
+
+                    <tr>
+                        <td>{{ complaint.complaint_id }}</td>
+                        <td>{{ complaint.name }}</td>
+                        <td>{{ complaint.title }}</td>
+                        <td>{{ complaint.category }}</td>
+                        <td>{{ complaint.priority }}</td>
+                        <td>{{ complaint.status }}</td>
+
+                        <td>
+                            <a class="view-button"
+                               href="{{ url_for('admin_complaint', complaint_id=complaint.id) }}">
+                                View
+                            </a>
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+            {% else %}
+
+            <p class="empty-message">No complaints have been submitted yet.</p>
+
+            {% endif %}
+
+        </div>
+
+    </main>
+
+
+    {% else %}
+
+    <!-- CITIZEN HOMEPAGE -->
+
+    <section class="hero">
+
+        <h1>Welcome to CivicTrack</h1>
+
+        <p>Your City, Your Voice. Report Problems. Make a Difference.</p>
+
+        <a href="{{ url_for('submit_complaint') }}" class="main-button">
+            Submit a Complaint
+        </a>
+
+        <a href="{{ url_for('track_complaint') }}" class="main-button">
+            Track Your Complaint
+        </a>
+
+    </section>
+
+
+    <main class="container">
+
+        <h2 class="section-title">Our Services</h2>
+
+        <div class="cards">
+
+            <div class="card">
+
+                <h3>📝 Submit Complaint</h3>
+
+                <p>
+                    Report public problems such as damaged roads,
+                    water leakage, garbage, and electricity issues.
+                </p>
+
+                <a href="{{ url_for('submit_complaint') }}">
+                    Submit Now
+                </a>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>🔍 Track Complaint</h3>
+
+                <p>
+                    Check the current status of your complaint
+                    using your unique complaint ID.
+                </p>
+
+                <a href="{{ url_for('track_complaint') }}">
+                    Track Now
+                </a>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>👤 Citizen Login</h3>
+
+                <p>
+                    Login to access the CivicTrack citizen portal
+                    and use its services.
+                </p>
+
+                <a href="{{ url_for('login') }}">
+                    Login
+                </a>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>🌐 Guest Access</h3>
+
+                <p>
+                    Explore CivicTrack without creating
+                    a citizen account.
+                </p>
+
+                <a href="{{ url_for('guest') }}">
+                    Continue as Guest
+                </a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    {% endif %}
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>© 2026 CivicTrack | Smart Public Complaint Management System</p>
+
+        <p>Making Communities Better, Together.</p>
+
+    </footer>
+
+
+    <!-- DARK MODE JAVASCRIPT -->
+
+    <script>
+
+        const themeButton = document.getElementById("theme-toggle");
+
+        // Get the saved theme from browser storage
+        const savedTheme = localStorage.getItem("civictrack-theme");
+
+        // Apply saved theme when the page loads
+        if (savedTheme === "dark") {
+
+            document.body.classList.add("dark-mode");
+
+            themeButton.textContent = "☀️ Light Mode";
+
+        }
+
+        // Change theme when button is clicked
+        themeButton.addEventListener("click", function () {
+
+            document.body.classList.toggle("dark-mode");
+
+            if (document.body.classList.contains("dark-mode")) {
+
+                localStorage.setItem("civictrack-theme", "dark");
+
+                themeButton.textContent = "☀️ Light Mode";
+
+            } else {
+
+                localStorage.setItem("civictrack-theme", "light");
+
+                themeButton.textContent = "🌙 Dark Mode";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
